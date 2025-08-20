@@ -10,6 +10,9 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 public class Driver {
+    // Hardcoded dataset path
+    private static final String DATASET_PATH = "dataset.csv";
+    
     public static void main(String[] args) throws Exception {
         if (args.length >= 2) {
             Path csvPath = Path.of(args[0]);
@@ -81,24 +84,17 @@ public class Driver {
             return;
         }
 
-        // Interactive mode
-        Scanner scanner = new Scanner(System.in);
-        Path csvPath;
-        if (args.length == 1) {
-            csvPath = Path.of(args[0]);
-        } else {
-            System.out.print("Enter path to dataset CSV (default: dataset.csv): ");
-            String input = scanner.nextLine().trim();
-            if (input.isEmpty()) input = "dataset.csv";
-            csvPath = Path.of(input);
-        }
+        // Interactive mode - use hardcoded path
+        Path csvPath = Path.of(DATASET_PATH);
         if (!Files.exists(csvPath)) {
             System.err.println("CSV file not found: " + csvPath.toAbsolutePath());
             return;
         }
+        
         DatasetReader reader = new DatasetReader();
         List<Book> books = reader.read(csvPath);
 
+        Scanner scanner = new Scanner(System.in);
         while (true) {
             printMenu();
             System.out.print("Select an option (0-5): ");
